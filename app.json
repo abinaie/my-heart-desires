@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "My Heart Desires",
+    "slug": "my-heart-desires",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourcompany.myheartdesires",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera to take photos for attachments.",
+        "NSPhotoLibraryUsageDescription": "This app accesses your photo library to select images for attachments."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#ffffff"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "This app accesses your photo library to select images for attachments.",
+          "cameraPermission": "This app uses the camera to take photos for attachments."
+        }
+      ]
+    ],
+    "scheme": "my-heart-desires",
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    }
+  }
+}

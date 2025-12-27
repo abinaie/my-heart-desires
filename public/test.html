@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Page</title>
+    <style>
+        body {
+            font-family: system-ui;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .success { color: green; }
+        .error { color: red; }
+        button {
+            padding: 10px 20px;
+            margin: 10px 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Heart Desires - Diagnostic Page</h1>
+
+    <h2>Services Test</h2>
+    <div id="results"></div>
+
+    <button onclick="testBackend()">Test Backend API</button>
+    <button onclick="testAuth()">Test Auth Endpoint</button>
+
+    <script>
+        async function testBackend() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p>Testing backend...</p>';
+
+            try {
+                const response = await fetch('http://localhost:3000');
+                if (response.ok) {
+                    results.innerHTML = '<p class="success">✅ Backend is running on http://localhost:3000</p>';
+                } else {
+                    results.innerHTML = `<p class="error">❌ Backend returned status: ${response.status}</p>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<p class="error">❌ Cannot connect to backend: ${error.message}</p>`;
+            }
+        }
+
+        async function testAuth() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p>Testing auth endpoint...</p>';
+
+            try {
+                const response = await fetch('http://localhost:3000/api/mobile/auth/me');
+                const data = await response.json();
+
+                if (response.status === 401) {
+                    results.innerHTML = '<p class="success">✅ Auth endpoint is working (returned 401 as expected without token)</p>';
+                } else {
+                    results.innerHTML = `<p>Response: ${JSON.stringify(data)}</p>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+            }
+        }
+
+        // Auto-test on load
+        window.onload = () => {
+            testBackend();
+        };
+    </script>
+</body>
+</html>
